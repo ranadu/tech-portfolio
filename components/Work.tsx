@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CATEGORIES, projects, type Category } from "@/lib/projects";
+import { CATEGORIES, CAT_SLUG, projects, type Category } from "@/lib/projects";
 import ProjectCard from "./ProjectCard";
 
 type Filter = "All" | Category;
@@ -17,37 +17,32 @@ export default function Work() {
   }, [active]);
 
   return (
-    <section id="work" className="mx-auto max-w-5xl px-6 py-20">
-      <div className="mb-10">
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Selected work
-        </h2>
-        <p className="mt-2 text-gray-400">
-          A cross-section of what I have built. Filter by area.
+    <section className="block" id="work">
+      <div className="wrap">
+        <p className="kicker">01 &mdash; selected work</p>
+        <h2>Things I have built</h2>
+        <p className="sub">
+          A cross-section across software, robotics, and hardware. Filter by area.
         </p>
-      </div>
 
-      <div className="mb-8 flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            onClick={() => setActive(f)}
-            className={
-              "rounded-full border px-4 py-1.5 text-sm transition-colors " +
-              (active === f
-                ? "border-accent bg-accent/10 text-accent"
-                : "border-border text-gray-400 hover:text-white")
-            }
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+        <div className="filters">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              className={"filter" + (active === f ? " active" : "")}
+              data-slug={f === "All" ? undefined : CAT_SLUG[f]}
+              onClick={() => setActive(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {visible.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
-        ))}
+        <div className="grid">
+          {visible.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
       </div>
     </section>
   );

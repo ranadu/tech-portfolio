@@ -11,6 +11,14 @@ export const CATEGORIES: Category[] = [
   "Aerospace Engineering",
 ];
 
+// Short slug per category, used to key the accent color in CSS.
+export const CAT_SLUG: Record<Category, string> = {
+  "Full-Stack & AI": "fs",
+  "Robotics & Vision": "rv",
+  "Embedded & Systems": "es",
+  "Aerospace Engineering": "ae",
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -257,6 +265,8 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+export const uniqueStack = [...new Set(projects.flatMap((p) => p.stack))];
 
 export function projectsByCategory(category: Category): Project[] {
   return projects.filter((p) => p.category === category);
