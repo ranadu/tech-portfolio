@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robert Anadu | Software & Engineering Portfolio</title>
+<style>
+  :root{
+    --bg:#07070c;--surface:#101019;--surface2:#171722;--border:#23232f;
+    --accent:#6ee7ff;--accent2:#a78bfa;--text:#e7e9ee;--muted:#9aa0ac;
+    --fs:#6ee7ff;--rv:#a78bfa;--es:#34d399;--ae:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* background glows */
+  .bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+  .bg-fx .grid{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.04) 1px,transparent 0);background-size:34px 34px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%);}
+  .blob{position:absolute;border-radius:999px;filter:blur(90px);opacity:.5;}
+  .blob.a{width:560px;height:560px;background:#1e5fbf;top:-220px;left:-140px;}
+  .blob.b{width:520px;height:520px;background:#6d28d9;top:-160px;right:-160px;opacity:.4;}
+  .blob.c{width:460px;height:460px;background:#0e7490;top:520px;left:40%;opacity:.25;}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(7,7,12,.65);backdrop-filter:blur(12px);border-bottom:1px solid rgba(35,35,47,.7);}
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:15px 24px;}
+  nav .name{font-weight:700;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;}
+  nav .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07070c;font-weight:800;font-size:14px;}
+  nav .links{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted);}
+  nav .links a:hover{color:#fff;}
+  nav .gh{border:1px solid var(--border);border-radius:999px;padding:7px 14px;color:#fff;transition:.15s;}
+  nav .gh:hover{border-color:var(--accent);color:var(--accent);}
+  @media(max-width:620px){nav .links a:not(.gh){display:none;}}
+
+  /* hero */
+  .hero .wrap{padding:88px 24px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:64px;}}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:999px;padding:5px 12px;font-family:var(--mono);}
+  .avail .pulse{width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6);}70%{box-shadow:0 0 0 8px rgba(52,211,153,0);}100%{box-shadow:0 0 0 0 rgba(52,211,153,0);}}
+  h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;letter-spacing:-.03em;color:#fff;font-weight:800;margin-top:20px;}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{margin-top:20px;max-width:540px;color:var(--muted);font-size:17px;}
+  .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:8px;}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#8bd4ff);color:#06121a;box-shadow:0 8px 30px -8px rgba(110,231,255,.5);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px -8px rgba(110,231,255,.65);}
+  .btn-ghost{border:1px solid var(--border);color:#fff;}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;}
+  .stat .n{font-size:26px;font-weight:800;color:#fff;font-family:var(--mono);}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+  /* code window */
+  .code{background:linear-gradient(180deg,#0d0d16,#0a0a12);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);font-family:var(--mono);font-size:13px;}
+  .code .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);}
+  .code .bar i{width:11px;height:11px;border-radius:999px;display:inline-block;}
+  .code .bar .r{background:#ff5f57;}.code .bar .y{background:#febc2e;}.code .bar .g{background:#28c840;}
+  .code .bar span{margin-left:8px;color:#6b7280;font-size:12px;}
+  .code pre{padding:16px 18px;overflow-x:auto;line-height:1.7;color:#cbd5e1;}
+  .code .k{color:#c792ea;}.code .s{color:#7ee787;}.code .p{color:#79c0ff;}.code .c{color:#6b7280;}.code .f{color:#ffa657;}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);overflow:hidden;margin-top:24px;}
+  .marquee .track{display:inline-flex;align-items:center;gap:20px;white-space:nowrap;padding:13px 0;font-family:var(--mono);font-size:13px;color:var(--muted);animation:scroll 40s linear infinite;}
+  .marquee .sep{color:#3a3a46;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* section shells */
+  section.block{padding:80px 0;}
+  .kicker{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.05em;}
+  h2{font-size:clamp(26px,3.2vw,34px);letter-spacing:-.02em;color:#fff;font-weight:800;margin-top:8px;}
+  .sub{margin-top:8px;color:var(--muted);}
+
+  /* filters + grid */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0;}
+  .filter{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 15px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px;}
+  .filter:hover{color:#fff;border-color:#3a3a46;}
+  .filter.active{border-color:var(--accent);background:rgba(110,231,255,.1);color:#fff;}
+  .filter[data-slug]::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--muted);}
+  .filter[data-slug=fs]::before{background:var(--fs);}.filter[data-slug=rv]::before{background:var(--rv);}
+  .filter[data-slug=es]::before{background:var(--es);}.filter[data-slug=ae]::before{background:var(--ae);}
+  .grid{display:grid;gap:22px;grid-template-columns:1fr;}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr;}}
+
+  .card{position:relative;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc);opacity:.85;}
+  .card[data-slug=fs]{--cc:var(--fs);}.card[data-slug=rv]{--cc:var(--rv);}.card[data-slug=es]{--cc:var(--es);}.card[data-slug=ae]{--cc:var(--ae);}
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc) 55%,var(--border));box-shadow:0 20px 44px -22px var(--cc);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;}
+  .cat-pill{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);border-radius:999px;padding:3px 9px;}
+  .card h3{font-size:18.5px;color:#fff;font-weight:700;letter-spacing:-.01em;}
+  .live{display:inline-flex;align-items:center;gap:6px;color:#34d399;font-size:11px;font-family:var(--mono);}
+  .live-dot{width:6px;height:6px;border-radius:999px;background:#34d399;animation:pulse 2s infinite;}
+  .tagline{color:var(--accent2);font-size:13.5px;font-weight:500;margin-top:4px;}
+  .desc{color:var(--muted);font-size:13.5px;margin-top:12px;flex:1;}
+  ul.hi{list-style:none;margin-top:15px;display:flex;flex-direction:column;gap:6px;}
+  ul.hi li{display:flex;gap:9px;font-size:13.5px;color:#cdd2db;}
+  ul.hi .dot{width:5px;height:5px;border-radius:1px;background:var(--cc);margin-top:7px;flex:none;transform:rotate(45deg);}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+  .tag{border:1px solid var(--border);background:var(--surface2);color:#aab0bb;border-radius:6px;padding:4px 8px;font-size:11.5px;font-family:var(--mono);}
+  .links{display:flex;gap:18px;border-top:1px solid var(--border);margin-top:18px;padding-top:15px;font-size:13.5px;}
+  .lnk{display:inline-flex;align-items:center;gap:5px;color:#cdd2db;transition:.15s;}.lnk:hover{color:#fff;}
+  .lnk.demo{color:var(--accent);}.lnk.demo:hover{color:#fff;}
+
+  /* about */
+  .about{background:rgba(16,16,25,.5);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .about-grid{display:grid;gap:44px;margin-top:24px;grid-template-columns:1fr;}
+  @media(min-width:820px){.about-grid{grid-template-columns:1.6fr 1fr;}}
+  .about-grid p{color:var(--muted);margin-bottom:15px;}
+  .about-grid strong{color:#e7e9ee;font-weight:600;}
+  .focus h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;}
+  .focus ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:2px;}
+  .focus li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
+  .focus li:last-child{border-bottom:0;}
+  .focus .fdot{width:9px;height:9px;border-radius:999px;flex:none;}
+  .focus li[data-slug=fs] .fdot{background:var(--fs);}.focus li[data-slug=rv] .fdot{background:var(--rv);}
+  .focus li[data-slug=es] .fdot{background:var(--es);}.focus li[data-slug=ae] .fdot{background:var(--ae);}
+  .focus .fname{color:#d5d9e0;flex:1;font-size:14.5px;}
+  .muted{color:#6b7280;font-size:14px;font-family:var(--mono);}
+
+  /* contact */
+  .contact{text-align:center;}
+  .contact .sub{max-width:440px;margin:12px auto 0;}
+  .contact .cta{justify-content:center;margin-top:30px;}
+
+  footer{border-top:1px solid var(--border);}
+  footer .wrap{padding:30px 24px;color:#6b7280;font-size:13.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="grid"></div><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+
+<header>
+  <nav>
+    <a href="#top" class="name"><span class="logo">R</span>Robert Anadu</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/ranadu" target="_blank" rel="noreferrer" class="gh">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="avail"><span class="pulse"></span>Available for software &amp; engineering roles</span>
+        <h1>Software that meets the <span class="grad">physical world.</span></h1>
+        <p class="lede">Aerospace engineer and full-stack developer. I ship AI-powered products, computer-vision robotics, real-time embedded firmware, and aircraft systems, end to end.</p>
+        <div class="cta">
+          <a href="#work" class="btn btn-primary">View 14 projects <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">14</div><div class="l">Shipped projects</div></div>
+          <div class="stat"><div class="n">4</div><div class="l">Disciplines</div></div>
+          <div class="stat"><div class="n">42+</div><div class="l">Technologies</div></div>
+        </div>
+      </div>
+      <div class="code" aria-hidden="true">
+        <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>engineer.ts</span></div>
+<pre><span class="k">const</span> <span class="p">robert</span> = {
+  <span class="f">role</span>: <span class="s">"Aerospace + Software Engineer"</span>,
+  <span class="f">builds</span>: [
+    <span class="s">"full-stack apps"</span>,
+    <span class="s">"CV robotics"</span>,
+    <span class="s">"embedded firmware"</span>,
+    <span class="s">"flight systems"</span>,
+  ],
+  <span class="f">stack</span>: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Python"</span>, <span class="s">"C"</span>],
+  <span class="f">status</span>: <span class="s">"shipping"</span>,
+};
+
+<span class="c">// let's build something.</span>
+<span class="p">robert</span>.<span class="f">contact</span>(); <span class="c">// robanadu@gmail.com</span></pre>
+      </div>
+    </div>
+    <div class="marquee"><div class="track"><span>Flutter</span><span class="sep">/</span><span>Node.js</span><span class="sep">/</span><span>Express</span><span class="sep">/</span><span>Supabase</span><span class="sep">/</span><span>Claude API</span><span class="sep">/</span><span>Stripe</span><span class="sep">/</span><span>React</span><span class="sep">/</span><span>TypeScript</span><span class="sep">/</span><span>Vite</span><span class="sep">/</span><span>Tailwind CSS</span><span class="sep">/</span><span>Recharts</span><span class="sep">/</span><span>FastAPI</span><span class="sep">/</span><span>Python</span><span class="sep">/</span><span>Next.js 16</span><span class="sep">/</span><span>React 19</span><span class="sep">/</span><span>Prisma</span><span class="sep">/</span><span>Next.js 15</span><span class="sep">/</span><span>Tailwind CSS v4</span><span class="sep">/</span><span>React Router</span><span class="sep">/</span><span>OpenCV</span><span class="sep">/</span><span>pygame</span><span class="sep">/</span><span>Computer Vision</span><span class="sep">/</span><span>NumPy</span><span class="sep">/</span><span>Robotics</span><span class="sep">/</span><span>Path Planning</span><span class="sep">/</span><span>Embedded C</span><span class="sep">/</span><span>Kalman Filter</span><span class="sep">/</span><span>Arduino</span><span class="sep">/</span><span>STM32</span><span class="sep">/</span><span>CAN Bus</span><span class="sep">/</span><span>Concurrency</span><span class="sep">/</span><span>DBC</span><span class="sep">/</span><span>PLC</span><span class="sep">/</span><span>Ladder Logic</span><span class="sep">/</span><span>Industrial Control</span><span class="sep">/</span><span>Vercel</span><span class="sep">/</span><span>Structural Analysis</span><span class="sep">/</span><span>CAD</span><span class="sep">/</span><span>LaTeX</span><span class="sep">/</span><span>MATLAB</span><span class="sep">/</span><span>Propulsion</span><span class="sep">/</span><span>Thermodynamics</span><span class="sep">/</span><span>Flutter</span><span class="sep">/</span><span>Node.js</span><span class="sep">/</span><span>Express</span><span class="sep">/</span><span>Supabase</span><span class="sep">/</span><span>Claude API</span><span class="sep">/</span><span>Stripe</span><span class="sep">/</span><span>React</span><span class="sep">/</span><span>TypeScript</span><span class="sep">/</span><span>Vite</span><span class="sep">/</span><span>Tailwind CSS</span><span class="sep">/</span><span>Recharts</span><span class="sep">/</span><span>FastAPI</span><span class="sep">/</span><span>Python</span><span class="sep">/</span><span>Next.js 16</span><span class="sep">/</span><span>React 19</span><span class="sep">/</span><span>Prisma</span><span class="sep">/</span><span>Next.js 15</span><span class="sep">/</span><span>Tailwind CSS v4</span><span class="sep">/</span><span>React Router</span><span class="sep">/</span><span>OpenCV</span><span class="sep">/</span><span>pygame</span><span class="sep">/</span><span>Computer Vision</span><span class="sep">/</span><span>NumPy</span><span class="sep">/</span><span>Robotics</span><span class="sep">/</span><span>Path Planning</span><span class="sep">/</span><span>Embedded C</span><span class="sep">/</span><span>Kalman Filter</span><span class="sep">/</span><span>Arduino</span><span class="sep">/</span><span>STM32</span><span class="sep">/</span><span>CAN Bus</span><span class="sep">/</span><span>Concurrency</span><span class="sep">/</span><span>DBC</span><span class="sep">/</span><span>PLC</span><span class="sep">/</span><span>Ladder Logic</span><span class="sep">/</span><span>Industrial Control</span><span class="sep">/</span><span>Vercel</span><span class="sep">/</span><span>Structural Analysis</span><span class="sep">/</span><span>CAD</span><span class="sep">/</span><span>LaTeX</span><span class="sep">/</span><span>MATLAB</span><span class="sep">/</span><span>Propulsion</span><span class="sep">/</span><span>Thermodynamics</span></div></div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <p class="kicker">01 &mdash; selected work</p>
+      <h2>Things I have built</h2>
+      <p class="sub">A cross-section across software, robotics, and hardware. Filter by area.</p>
+      <div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Full-Stack &amp; AI" data-slug="fs">Full-Stack &amp; AI</button><button class="filter" data-filter="Robotics &amp; Vision" data-slug="rv">Robotics &amp; Vision</button><button class="filter" data-filter="Embedded &amp; Systems" data-slug="es">Embedded &amp; Systems</button><button class="filter" data-filter="Aerospace Engineering" data-slug="ae">Aerospace Engineering</button></div>
+      <div class="grid"><article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>GymPlate</h3>
+    <p class="tagline">AI meal planning app with macro tracking and payments.</p>
+    <p class="desc">A cross-platform fitness nutrition app that generates personalized meal plans from a user's goals, body stats, cuisine preferences, and gym schedule. Recipes are produced by the Claude API and grounded in calculated macro targets.</p>
+    <ul class="hi"><li><span class="dot"></span>Flutter client shipping to iOS, Android, and web from one codebase</li><li><span class="dot"></span>Node/Express API with Supabase Postgres and row-level security</li><li><span class="dot"></span>Stripe integration for subscription monetization</li></ul>
+    <div class="tags"><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Supabase</span><span class="tag">Claude API</span><span class="tag">Stripe</span></div>
+    <div class="links"><a href="https://github.com/ranadu/gymplate" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>SkyPulse AI</h3>
+    <p class="tagline">Aircraft predictive maintenance dashboard.</p>
+    <p class="desc">A full-stack proof-of-concept for fleet predictive maintenance. It scores subsystem health from simulated telemetry, raises severity-classified alerts, and ranks maintenance actions with FMEA-style Risk Priority Numbers. Every formula is documented and unit-tested live in the browser.</p>
+    <ul class="hi"><li><span class="dot"></span>Fleet dashboard tracking 8 aircraft across 6 subsystems</li><li><span class="dot"></span>Reliability scoring plus FMEA risk-priority ranking</li><li><span class="dot"></span>24-hour telemetry charts with Recharts</li></ul>
+    <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Recharts</span></div>
+    <div class="links"><a href="https://github.com/ranadu/SkyPulseAI" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>AI Chatbot</h3>
+    <p class="tagline">Full-stack conversational assistant with persistent memory.</p>
+    <p class="desc">A full-stack chatbot with a React front end and a FastAPI back end. Conversations persist across sessions, so the assistant retains context and history rather than starting fresh each time.</p>
+    <ul class="hi"><li><span class="dot"></span>React front end talking to a typed FastAPI service</li><li><span class="dot"></span>Persistent conversation memory across sessions</li><li><span class="dot"></span>Clean client/server separation over a REST API</li></ul>
+    <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Python</span></div>
+    <div class="links"><a href="https://github.com/ranadu/AI-chatbot" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>SignalDesk</h3>
+    <p class="tagline">Incident tracking and triage dashboard.</p>
+    <p class="desc">An incident management dashboard for logging, filtering, and triaging operational events by status and severity. Server components query Postgres through Prisma, with search and filters resolved server-side.</p>
+    <ul class="hi"><li><span class="dot"></span>Next.js App Router with server components and server actions</li><li><span class="dot"></span>Prisma ORM over a relational schema</li><li><span class="dot"></span>Server-side search, status, and severity filtering</li></ul>
+    <div class="tags"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">Recharts</span></div>
+    <div class="links"><a href="https://github.com/ranadu/signaldesk" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>Neon Noir Studio</h3>
+    <p class="tagline">AI film pre-production pipeline.</p>
+    <p class="desc">An AI production studio that takes a single idea through director, screenwriter, and character-design stages. It generates loglines, three-act structure, scene breakdowns, and a consistent cast, with user-supplied API keys stored encrypted.</p>
+    <ul class="hi"><li><span class="dot"></span>Next.js 15 App Router with React Server Components</li><li><span class="dot"></span>Supabase Postgres, Auth, and Storage with RLS</li><li><span class="dot"></span>Claude primary with an OpenAI fallback path</li></ul>
+    <div class="tags"><span class="tag">Next.js 15</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Claude API</span><span class="tag">Tailwind CSS</span></div>
+    <div class="links"><a href="https://github.com/ranadu/ai-movie-studio" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
+    <div class="card-top">
+      <span class="cat-pill">Full-Stack &amp; AI</span>
+      
+    </div>
+    <h3>AeroPath</h3>
+    <p class="tagline">Interactive aerospace curriculum roadmap.</p>
+    <p class="desc">A content-rich roadmap that maps an entire aerospace engineering program, 27 courses across six semesters, with prerequisite chains, plain-English course breakdowns, and a careers view linking skills back to coursework.</p>
+    <ul class="hi"><li><span class="dot"></span>27 courses color-coded by discipline with prerequisite graph</li><li><span class="dot"></span>Toggle between General Aerospace and Avionics streams</li><li><span class="dot"></span>Careers page mapping skill clusters to courses</li></ul>
+    <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind CSS v4</span><span class="tag">React Router</span></div>
+    <div class="links"><a href="https://github.com/ranadu/AeroPath" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Robotics &amp; Vision" data-slug="rv">
+    <div class="card-top">
+      <span class="cat-pill">Robotics &amp; Vision</span>
+      
+    </div>
+    <h3>Project AURA</h3>
+    <p class="tagline">Expressive desktop companion robot.</p>
+    <p class="desc">A modular companion-robot platform built in stages. The current build renders an animated, emotive face, detects and localizes people with the webcam, and recognizes enrolled individuals by name. Enrollment stores only local face embeddings, never photos.</p>
+    <ul class="hi"><li><span class="dot"></span>Animated face engine with 7 switchable emotion states</li><li><span class="dot"></span>Real-time webcam face detection and localization</li><li><span class="dot"></span>Face recognition using locally stored embeddings</li></ul>
+    <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">pygame</span><span class="tag">Computer Vision</span></div>
+    <div class="links"><a href="https://github.com/ranadu/project-AURA" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Robotics &amp; Vision" data-slug="rv">
+    <div class="card-top">
+      <span class="cat-pill">Robotics &amp; Vision</span>
+      
+    </div>
+    <h3>Autonomous Robotic Systems</h3>
+    <p class="tagline">Manipulation, perception, and navigation in simulation.</p>
+    <p class="desc">A reproducible simulation rebuild of four space-robotics projects: actuator calibration, AprilTag pose estimation, autonomous sorting, a planar drawing manipulator, and vision-guided rover navigation. Presented honestly as a reconstruction of the original hardware course.</p>
+    <ul class="hi"><li><span class="dot"></span>Two-link inverse kinematics with Cartesian interpolation</li><li><span class="dot"></span>Occupancy grid with A* and potential-field path comparison</li><li><span class="dot"></span>AprilTag pose-estimation error modeling</li></ul>
+    <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Robotics</span><span class="tag">Path Planning</span></div>
+    <div class="links"><a href="https://github.com/ranadu/autonomous-robotic-systems" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Embedded &amp; Systems" data-slug="es">
+    <div class="card-top">
+      <span class="cat-pill">Embedded &amp; Systems</span>
+      
+    </div>
+    <h3>IMU Attitude Estimator</h3>
+    <p class="tagline">Kalman filter attitude estimation on embedded hardware.</p>
+    <p class="desc">Real-time roll and pitch estimation on an MPU-6050, fusing accelerometer and gyroscope data with a 2-state Kalman filter that also estimates gyro bias. Written in embedded C with a register-level I2C driver and validated against a Python simulation.</p>
+    <ul class="hi"><li><span class="dot"></span>0.30 degree RMS error, beating the complementary filter</li><li><span class="dot"></span>Estimates gyro bias online, no factory calibration needed</li><li><span class="dot"></span>Register-level MPU-6050 driver, no external libraries</li></ul>
+    <div class="tags"><span class="tag">Embedded C</span><span class="tag">Kalman Filter</span><span class="tag">Arduino</span><span class="tag">STM32</span><span class="tag">Python</span></div>
+    <div class="links"><a href="https://github.com/ranadu/imu-attitude-estimator" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Embedded &amp; Systems" data-slug="es">
+    <div class="card-top">
+      <span class="cat-pill">Embedded &amp; Systems</span>
+      
+    </div>
+    <h3>CAN Avionics Bus</h3>
+    <p class="tagline">Distributed avionics network over simulated CAN.</p>
+    <p class="desc">A software-simulated avionics network where five concurrent nodes exchange sensor data over a virtual 1 Mbit/s CAN bus. It models priority arbitration by message ID, a formal DBC message database, and heartbeat-based fault monitoring.</p>
+    <ul class="hi"><li><span class="dot"></span>Five concurrent producer/consumer/supervisor nodes</li><li><span class="dot"></span>ID-based priority arbitration for safety messages</li><li><span class="dot"></span>Formal DBC message database</li></ul>
+    <div class="tags"><span class="tag">Python</span><span class="tag">CAN Bus</span><span class="tag">Concurrency</span><span class="tag">DBC</span></div>
+    <div class="links"><a href="https://github.com/ranadu/can-avionics-bus" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Embedded &amp; Systems" data-slug="es">
+    <div class="card-top">
+      <span class="cat-pill">Embedded &amp; Systems</span>
+      
+    </div>
+    <h3>PLC Conveyor Control</h3>
+    <p class="tagline">Industrial conveyor control with safety interlocks.</p>
+    <p class="desc">A conveyor control program written to industrial PLC conventions, with a documented I/O map, start/stop/reset logic, and a Category 0 emergency stop. Includes a Python simulation and generated timing diagrams for verification.</p>
+    <ul class="hi"><li><span class="dot"></span>Full I/O map with tagged addresses and signal types</li><li><span class="dot"></span>Category 0 hardwired emergency-stop handling</li><li><span class="dot"></span>Fault latching with indicator lamps and reset logic</li></ul>
+    <div class="tags"><span class="tag">PLC</span><span class="tag">Ladder Logic</span><span class="tag">Python</span><span class="tag">Industrial Control</span></div>
+    <div class="links"><a href="https://github.com/ranadu/plc-conveyor-control" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Aerospace Engineering" data-slug="ae">
+    <div class="card-top">
+      <span class="cat-pill">Aerospace Engineering</span>
+      <span class="live"><span class="live-dot"></span>Live</span>
+    </div>
+    <h3>Aerospace Portfolio Site</h3>
+    <p class="tagline">Deployed aerospace engineering portfolio.</p>
+    <p class="desc">A live, deployed portfolio presenting aerospace engineering work, built with TypeScript and shipped to Vercel.</p>
+    <ul class="hi"><li><span class="dot"></span>Live production deployment on Vercel</li><li><span class="dot"></span>TypeScript component architecture</li><li><span class="dot"></span>Responsive, content-driven layout</li></ul>
+    <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vercel</span></div>
+    <div class="links"><a href="https://github.com/ranadu/aerospace-portfolio" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://aerospace-portfolio-iota.vercel.app/" target="_blank" rel="noreferrer" class="lnk demo">Live demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Aerospace Engineering" data-slug="ae">
+    <div class="card-top">
+      <span class="cat-pill">Aerospace Engineering</span>
+      
+    </div>
+    <h3>Wing Box Structural Design</h3>
+    <p class="tagline">Conceptual wing structure sizing and load-path analysis.</p>
+    <p class="desc">A conceptual structural design of an aircraft wing box and landing gear, focused on load-path reasoning and cross-section sizing at the pre-FEA stage. Includes a full LaTeX report, CAD/STEP exports, and worked hand calculations.</p>
+    <ul class="hi"><li><span class="dot"></span>Root bending moment and bending-stress hand calculations</li><li><span class="dot"></span>Skin sizing to an 11% margin against Al 2024-T3 yield</li><li><span class="dot"></span>Two-spar closed-section design with documented trade-offs</li></ul>
+    <div class="tags"><span class="tag">Structural Analysis</span><span class="tag">CAD</span><span class="tag">Python</span><span class="tag">LaTeX</span></div>
+    <div class="links"><a href="https://github.com/ranadu/wing-box-structural-design" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+<article class="card" data-cat="Aerospace Engineering" data-slug="ae">
+    <div class="card-top">
+      <span class="cat-pill">Aerospace Engineering</span>
+      
+    </div>
+    <h3>Supersonic Propulsion Design</h3>
+    <p class="tagline">Mach 3.2 turbojet cycle and inlet trade study.</p>
+    <p class="desc">A supersonic inlet design and turbojet cycle trade study for Mach 3.2 flight, implemented in MATLAB. Covers inlet geometry, thermodynamic cycle analysis, and performance trades across the operating envelope.</p>
+    <ul class="hi"><li><span class="dot"></span>Supersonic inlet design and shock analysis</li><li><span class="dot"></span>Turbojet thermodynamic cycle modeling</li><li><span class="dot"></span>Performance trade study across the flight envelope</li></ul>
+    <div class="tags"><span class="tag">MATLAB</span><span class="tag">Propulsion</span><span class="tag">Thermodynamics</span></div>
+    <div class="links"><a href="https://github.com/ranadu/SupersonicPropulsionDesign" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap">
+      <p class="kicker">02 &mdash; about</p>
+      <h2>Where software meets hardware</h2>
+      <div class="about-grid">
+        <div>
+          <p>I am an aerospace engineer who builds software. That mix shows up in my work: I care about <strong>correctness and load paths</strong> as much as clean interfaces and shipping fast.</p>
+          <p>On the software side I build full-stack products with React, Next.js, and Flutter, backed by Postgres and integrated with AI models and payments. On the systems side I write <strong>embedded C</strong> for real-time sensor fusion, simulate distributed avionics networks, and program industrial controllers.</p>
+          <p>I like problems where software touches the real world: robots that react to people, filters that track attitude in real time, and control logic that has to fail safe.</p>
+        </div>
+        <div class="focus">
+          <h3>Focus areas</h3>
+          <ul><li data-slug="fs"><span class="fdot"></span><span class="fname">Full-Stack &amp; AI</span><span class="muted">6</span></li><li data-slug="rv"><span class="fdot"></span><span class="fname">Robotics &amp; Vision</span><span class="muted">2</span></li><li data-slug="es"><span class="fdot"></span><span class="fname">Embedded &amp; Systems</span><span class="muted">3</span></li><li data-slug="ae"><span class="fdot"></span><span class="fname">Aerospace Engineering</span><span class="muted">3</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <p class="kicker">03 &mdash; contact</p>
+      <h2>Let&apos;s build something.</h2>
+      <p class="sub">Open to software and engineering roles. The fastest way to reach me is email.</p>
+      <div class="cta">
+        <a href="mailto:robanadu@gmail.com" class="btn btn-primary">robanadu@gmail.com</a>
+        <a href="https://github.com/ranadu" target="_blank" rel="noreferrer" class="btn btn-ghost">github.com/ranadu <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Robert Anadu</span><span>Designed &amp; built from scratch</span></div></footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const btns = document.querySelectorAll(".filter");
+  const cards = document.querySelectorAll(".card");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    const f = b.dataset.filter;
+    cards.forEach((c) => {
+      const show = f === "All" || c.dataset.cat === f;
+      c.style.display = show ? "" : "none";
+    });
+  }));
+</script>
+</body>
+</html>
