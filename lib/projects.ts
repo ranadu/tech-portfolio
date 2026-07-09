@@ -83,6 +83,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "FastAPI", "Python"],
     github: `${GH}/AI-chatbot`,
+    demo: "https://ai-chatbot-cyan-alpha.vercel.app/",
   },
   {
     slug: "signaldesk",
@@ -100,38 +101,25 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "React 19", "TypeScript", "Prisma", "Recharts"],
     github: `${GH}/signaldesk`,
   },
-  {
-    slug: "ai-movie-studio",
-    title: "Neon Noir Studio",
-    category: "Full-Stack & AI",
-    tagline: "AI film pre-production pipeline.",
-    description:
-      "An AI production studio that takes a single idea through director, screenwriter, and character-design stages. It generates loglines, three-act structure, scene breakdowns, and a consistent cast, with user-supplied API keys stored encrypted.",
-    highlights: [
-      "Next.js 15 App Router with React Server Components",
-      "Supabase Postgres, Auth, and Storage with RLS",
-      "Claude primary with an OpenAI fallback path",
-      "Encrypted per-user API key management",
-    ],
-    stack: ["Next.js 15", "TypeScript", "Supabase", "Claude API", "Tailwind CSS"],
-    github: `${GH}/ai-movie-studio`,
-  },
-  {
-    slug: "aeropath",
-    title: "AeroPath",
-    category: "Full-Stack & AI",
-    tagline: "Interactive aerospace curriculum roadmap.",
-    description:
-      "A content-rich roadmap that maps an entire aerospace engineering program, 27 courses across six semesters, with prerequisite chains, plain-English course breakdowns, and a careers view linking skills back to coursework.",
-    highlights: [
-      "27 courses color-coded by discipline with prerequisite graph",
-      "Toggle between General Aerospace and Avionics streams",
-      "Careers page mapping skill clusters to courses",
-      "Static, data-driven content in plain JS modules",
-    ],
-    stack: ["React", "Vite", "Tailwind CSS v4", "React Router"],
-    github: `${GH}/AeroPath`,
-  },
+  // Commented out until the later phases (storyboards, video, export) are built
+  // out. The current build only implements phases 1-5, so it reads as a partial
+  // scaffold. Re-enable once it stands on its own.
+  // {
+  //   slug: "ai-movie-studio",
+  //   title: "Neon Noir Studio",
+  //   category: "Full-Stack & AI",
+  //   tagline: "AI film pre-production pipeline.",
+  //   description:
+  //     "An AI production studio that takes a single idea through director, screenwriter, and character-design stages. It generates loglines, three-act structure, scene breakdowns, and a consistent cast, with user-supplied API keys stored encrypted.",
+  //   highlights: [
+  //     "Next.js 15 App Router with React Server Components",
+  //     "Supabase Postgres, Auth, and Storage with RLS",
+  //     "Claude primary with an OpenAI fallback path",
+  //     "Encrypted per-user API key management",
+  //   ],
+  //   stack: ["Next.js 15", "TypeScript", "Supabase", "Claude API", "Tailwind CSS"],
+  //   github: `${GH}/ai-movie-studio`,
+  // },
   {
     slug: "project-aura",
     title: "Project AURA",
@@ -199,22 +187,6 @@ export const projects: Project[] = [
     github: `${GH}/can-avionics-bus`,
   },
   {
-    slug: "plc-conveyor-control",
-    title: "PLC Conveyor Control",
-    category: "Embedded & Systems",
-    tagline: "Industrial conveyor control with safety interlocks.",
-    description:
-      "A conveyor control program written to industrial PLC conventions, with a documented I/O map, start/stop/reset logic, and a Category 0 emergency stop. Includes a Python simulation and generated timing diagrams for verification.",
-    highlights: [
-      "Full I/O map with tagged addresses and signal types",
-      "Category 0 hardwired emergency-stop handling",
-      "Fault latching with indicator lamps and reset logic",
-      "Python simulation with timing-diagram output",
-    ],
-    stack: ["PLC", "Ladder Logic", "Python", "Industrial Control"],
-    github: `${GH}/plc-conveyor-control`,
-  },
-  {
     slug: "aerospace-portfolio",
     title: "Aerospace Portfolio Site",
     category: "Aerospace Engineering",
@@ -229,22 +201,6 @@ export const projects: Project[] = [
     stack: ["TypeScript", "React", "Vercel"],
     github: `${GH}/aerospace-portfolio`,
     demo: "https://aerospace-portfolio-iota.vercel.app/",
-  },
-  {
-    slug: "wing-box-structural-design",
-    title: "Wing Box Structural Design",
-    category: "Aerospace Engineering",
-    tagline: "Conceptual wing structure sizing and load-path analysis.",
-    description:
-      "A conceptual structural design of an aircraft wing box and landing gear, focused on load-path reasoning and cross-section sizing at the pre-FEA stage. Includes a full LaTeX report, CAD/STEP exports, and worked hand calculations.",
-    highlights: [
-      "Root bending moment and bending-stress hand calculations",
-      "Skin sizing to an 11% margin against Al 2024-T3 yield",
-      "Two-spar closed-section design with documented trade-offs",
-      "CAD and STEP exports with a parametric STL generator",
-    ],
-    stack: ["Structural Analysis", "CAD", "Python", "LaTeX"],
-    github: `${GH}/wing-box-structural-design`,
   },
   {
     slug: "supersonic-propulsion-design",
