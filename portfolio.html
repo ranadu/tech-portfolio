@@ -4,132 +4,179 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Robert Anadu | Software & Engineering Portfolio</title>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <style>
-  :root{
-    --bg:#07070c;--surface:#101019;--surface2:#171722;--border:#23232f;
-    --accent:#6ee7ff;--accent2:#a78bfa;--text:#e7e9ee;--muted:#9aa0ac;
-    --fs:#6ee7ff;--rv:#a78bfa;--es:#34d399;--ae:#fbbf24;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+:root {
+  /* Light: editorial paper (default) */
+  --bg: #f3efe6;
+  --surface: #fbf9f4;
+  --surface2: #efeade;
+  --border: #e3ddce;
+  --text: #211f1b;
+  --muted: #6d665b;
+  --heading: #14120f;
+  --accent: #294c8d;
+  --btn-fg: #ffffff;
+  --fs: #2f5ea8;
+  --rv: #6d4c86;
+  --es: #3f7d5a;
+  --ae: #a9701f;
+  --grid-dot: rgba(0, 0, 0, .05);
+  --glow: 0;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root[data-theme="dark"] {
+  /* Dark: muted IDE slate */
+  --bg: #1a1b1e;
+  --surface: #212327;
+  --surface2: #292b31;
+  --border: #34373d;
+  --text: #e3e1db;
+  --muted: #9a978f;
+  --heading: #f2f0ea;
+  --accent: #7ba6d6;
+  --btn-fg: #10151b;
+  --fs: #7ba6d6;
+  --rv: #a98ac4;
+  --es: #7fb894;
+  --ae: #d3a15e;
+  --grid-dot: rgba(255, 255, 255, .045);
+  --glow: .32;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1b1e; --surface: #212327; --surface2: #292b31; --border: #34373d;
+    --text: #e3e1db; --muted: #9a978f; --heading: #f2f0ea; --accent: #7ba6d6;
+    --btn-fg: #10151b; --fs: #7ba6d6; --rv: #a98ac4; --es: #7fb894; --ae: #d3a15e;
+    --grid-dot: rgba(255,255,255,.045); --glow: .32;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+}
 
-  /* background glows */
-  .bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
-  .bg-fx .grid{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.04) 1px,transparent 0);background-size:34px 34px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%);}
-  .blob{position:absolute;border-radius:999px;filter:blur(90px);opacity:.5;}
-  .blob.a{width:560px;height:560px;background:#1e5fbf;top:-220px;left:-140px;}
-  .blob.b{width:520px;height:520px;background:#6d28d9;top:-160px;right:-160px;opacity:.4;}
-  .blob.c{width:460px;height:460px;background:#0e7490;top:520px;left:40%;opacity:.25;}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* nav */
-  header{position:sticky;top:0;z-index:50;background:rgba(7,7,12,.65);backdrop-filter:blur(12px);border-bottom:1px solid rgba(35,35,47,.7);}
-  nav{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:15px 24px;}
-  nav .name{font-weight:700;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;}
-  nav .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07070c;font-weight:800;font-size:14px;}
-  nav .links{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted);}
-  nav .links a:hover{color:#fff;}
-  nav .gh{border:1px solid var(--border);border-radius:999px;padding:7px 14px;color:#fff;transition:.15s;}
-  nav .gh:hover{border-color:var(--accent);color:var(--accent);}
-  @media(max-width:620px){nav .links a:not(.gh){display:none;}}
+.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-fx .grid { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0); background-size: 34px 34px; mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%); }
+.blob { position: absolute; border-radius: 999px; filter: blur(100px); opacity: var(--glow); }
+.blob.a { width: 560px; height: 560px; background: #2b4c7e; top: -220px; left: -140px; }
+.blob.b { width: 520px; height: 520px; background: #5b4b78; top: -160px; right: -160px; }
+.blob.c { width: 460px; height: 460px; background: #3f6b57; top: 520px; left: 40%; }
 
-  /* hero */
-  .hero .wrap{padding:88px 24px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
-  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:64px;}}
-  .avail{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:999px;padding:5px 12px;font-family:var(--mono);}
-  .avail .pulse{width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite;}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6);}70%{box-shadow:0 0 0 8px rgba(52,211,153,0);}100%{box-shadow:0 0 0 0 rgba(52,211,153,0);}}
-  h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;letter-spacing:-.03em;color:#fff;font-weight:800;margin-top:20px;}
-  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .lede{margin-top:20px;max-width:540px;color:var(--muted);font-size:17px;}
-  .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:8px;}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),#8bd4ff);color:#06121a;box-shadow:0 8px 30px -8px rgba(110,231,255,.5);}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px -8px rgba(110,231,255,.65);}
-  .btn-ghost{border:1px solid var(--border);color:#fff;}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-  .stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;}
-  .stat .n{font-size:26px;font-weight:800;color:#fff;font-family:var(--mono);}
-  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+nav { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 15px 24px; }
+nav .name { font-weight: 700; color: var(--heading); letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 17px; }
+nav .logo { width: 27px; height: 27px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; color: var(--btn-fg); font-weight: 800; font-size: 14px; font-family: var(--sans); }
+nav .links { display: flex; gap: 20px; align-items: center; font-size: 13.5px; color: var(--muted); font-family: var(--mono); }
+nav .links a:hover { color: var(--heading); }
+nav .gh { border: 1px solid var(--border); border-radius: 6px; padding: 6px 13px; color: var(--heading); transition: .15s; }
+nav .gh:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle { border: 1px solid var(--border); background: transparent; color: var(--heading); border-radius: 6px; width: 34px; height: 32px; cursor: pointer; font-size: 15px; display: grid; place-items: center; transition: .15s; font-family: var(--mono); }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 640px) { nav .links a:not(.gh) { display: none; } }
 
-  /* code window */
-  .code{background:linear-gradient(180deg,#0d0d16,#0a0a12);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);font-family:var(--mono);font-size:13px;}
-  .code .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);}
-  .code .bar i{width:11px;height:11px;border-radius:999px;display:inline-block;}
-  .code .bar .r{background:#ff5f57;}.code .bar .y{background:#febc2e;}.code .bar .g{background:#28c840;}
-  .code .bar span{margin-left:8px;color:#6b7280;font-size:12px;}
-  .code pre{padding:16px 18px;overflow-x:auto;line-height:1.7;color:#cbd5e1;}
-  .code .k{color:#c792ea;}.code .s{color:#7ee787;}.code .p{color:#79c0ff;}.code .c{color:#6b7280;}.code .f{color:#ffa657;}
+.hero .wrap { padding: 84px 24px 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 60px; } }
+.avail { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--es) 12%, transparent); border: 1px solid color-mix(in srgb, var(--es) 32%, transparent); border-radius: 999px; padding: 5px 12px; font-family: var(--mono); }
+.avail .pulse { width: 7px; height: 7px; border-radius: 999px; background: var(--es); box-shadow: 0 0 0 0 color-mix(in srgb, var(--es) 60%, transparent); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--es) 55%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+h1 { font-family: var(--serif); font-size: clamp(34px, 5.2vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: var(--heading); font-weight: 700; margin-top: 20px; }
+h1 .grad { color: var(--accent); font-style: italic; }
+.lede { margin-top: 20px; max-width: 540px; color: var(--muted); font-size: 17px; }
+.cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { border-radius: 7px; padding: 11px 20px; font-size: 14px; font-weight: 600; transition: .15s; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: var(--sans); }
+.btn-primary { background: var(--accent); color: var(--btn-fg); }
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.btn-ghost { border: 1px solid var(--border); color: var(--heading); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+.stat .n { font-size: 26px; font-weight: 700; color: var(--heading); font-family: var(--mono); }
+.stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
 
-  /* marquee */
-  .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);overflow:hidden;margin-top:24px;}
-  .marquee .track{display:inline-flex;align-items:center;gap:20px;white-space:nowrap;padding:13px 0;font-family:var(--mono);font-size:13px;color:var(--muted);animation:scroll 40s linear infinite;}
-  .marquee .sep{color:#3a3a46;}
-  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+/* code window stays dark in both themes as a deliberate anchor */
+.code { background: #1c1e22; border: 1px solid #2c2f35; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(0,0,0,.6); font-family: var(--mono); font-size: 13px; }
+.code .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid #2c2f35; }
+.code .bar i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+.code .bar .r { background: #e0705f; } .code .bar .y { background: #d9b35c; } .code .bar .g { background: #7fb894; }
+.code .bar span { margin-left: 8px; color: #7d818a; font-size: 12px; }
+.code pre { padding: 16px 18px; overflow-x: auto; line-height: 1.7; color: #c6c9d1; }
+.code .k { color: #b48ead; } .code .s { color: #8fb39a; } .code .p { color: #7ba6d6; } .code .c { color: #6b6f78; } .code .f { color: #d3a15e; }
 
-  /* section shells */
-  section.block{padding:80px 0;}
-  .kicker{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.05em;}
-  h2{font-size:clamp(26px,3.2vw,34px);letter-spacing:-.02em;color:#fff;font-weight:800;margin-top:8px;}
-  .sub{margin-top:8px;color:var(--muted);}
+.marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; margin-top: 24px; }
+.marquee .track { display: inline-flex; align-items: center; gap: 20px; white-space: nowrap; padding: 12px 0; font-family: var(--mono); font-size: 12.5px; color: var(--muted); animation: scroll 44s linear infinite; }
+.marquee .sep { color: var(--border); }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* filters + grid */
-  .filters{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0;}
-  .filter{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 15px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px;}
-  .filter:hover{color:#fff;border-color:#3a3a46;}
-  .filter.active{border-color:var(--accent);background:rgba(110,231,255,.1);color:#fff;}
-  .filter[data-slug]::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--muted);}
-  .filter[data-slug=fs]::before{background:var(--fs);}.filter[data-slug=rv]::before{background:var(--rv);}
-  .filter[data-slug=es]::before{background:var(--es);}.filter[data-slug=ae]::before{background:var(--ae);}
-  .grid{display:grid;gap:22px;grid-template-columns:1fr;}
-  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr;}}
+section.block { padding: 80px 0; }
+.kicker { font-family: var(--mono); font-size: 12.5px; color: var(--accent); letter-spacing: .04em; }
+h2 { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.01em; color: var(--heading); font-weight: 700; margin-top: 8px; }
+.sub { margin-top: 8px; color: var(--muted); }
 
-  .card{position:relative;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc);opacity:.85;}
-  .card[data-slug=fs]{--cc:var(--fs);}.card[data-slug=rv]{--cc:var(--rv);}.card[data-slug=es]{--cc:var(--es);}.card[data-slug=ae]{--cc:var(--ae);}
-  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc) 55%,var(--border));box-shadow:0 20px 44px -22px var(--cc);}
-  .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;}
-  .cat-pill{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);border-radius:999px;padding:3px 9px;}
-  .card h3{font-size:18.5px;color:#fff;font-weight:700;letter-spacing:-.01em;}
-  .live{display:inline-flex;align-items:center;gap:6px;color:#34d399;font-size:11px;font-family:var(--mono);}
-  .live-dot{width:6px;height:6px;border-radius:999px;background:#34d399;animation:pulse 2s infinite;}
-  .tagline{color:var(--accent2);font-size:13.5px;font-weight:500;margin-top:4px;}
-  .desc{color:var(--muted);font-size:13.5px;margin-top:12px;flex:1;}
-  ul.hi{list-style:none;margin-top:15px;display:flex;flex-direction:column;gap:6px;}
-  ul.hi li{display:flex;gap:9px;font-size:13.5px;color:#cdd2db;}
-  ul.hi .dot{width:5px;height:5px;border-radius:1px;background:var(--cc);margin-top:7px;flex:none;transform:rotate(45deg);}
-  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
-  .tag{border:1px solid var(--border);background:var(--surface2);color:#aab0bb;border-radius:6px;padding:4px 8px;font-size:11.5px;font-family:var(--mono);}
-  .links{display:flex;gap:18px;border-top:1px solid var(--border);margin-top:18px;padding-top:15px;font-size:13.5px;}
-  .lnk{display:inline-flex;align-items:center;gap:5px;color:#cdd2db;transition:.15s;}.lnk:hover{color:#fff;}
-  .lnk.demo{color:var(--accent);}.lnk.demo:hover{color:#fff;}
+.filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 30px 0; }
+.filter { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 15px; font-size: 13px; cursor: pointer; font-family: var(--mono); transition: .15s; display: inline-flex; align-items: center; gap: 7px; }
+.filter:hover { color: var(--heading); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.filter.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--heading); }
+.filter[data-slug]::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--muted); }
+.filter[data-slug=fs]::before { background: var(--fs); } .filter[data-slug=rv]::before { background: var(--rv); }
+.filter[data-slug=es]::before { background: var(--es); } .filter[data-slug=ae]::before { background: var(--ae); }
+.grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+@media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
 
-  /* about */
-  .about{background:rgba(16,16,25,.5);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .about-grid{display:grid;gap:44px;margin-top:24px;grid-template-columns:1fr;}
-  @media(min-width:820px){.about-grid{grid-template-columns:1.6fr 1fr;}}
-  .about-grid p{color:var(--muted);margin-bottom:15px;}
-  .about-grid strong{color:#e7e9ee;font-weight:600;}
-  .focus h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;}
-  .focus ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:2px;}
-  .focus li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
-  .focus li:last-child{border-bottom:0;}
-  .focus .fdot{width:9px;height:9px;border-radius:999px;flex:none;}
-  .focus li[data-slug=fs] .fdot{background:var(--fs);}.focus li[data-slug=rv] .fdot{background:var(--rv);}
-  .focus li[data-slug=es] .fdot{background:var(--es);}.focus li[data-slug=ae] .fdot{background:var(--ae);}
-  .focus .fname{color:#d5d9e0;flex:1;font-size:14.5px;}
-  .muted{color:#6b7280;font-size:14px;font-family:var(--mono);}
+.card { position: relative; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 22px 22px 20px; display: flex; flex-direction: column; overflow: hidden; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cc); opacity: .8; }
+.card[data-slug=fs] { --cc: var(--fs); } .card[data-slug=rv] { --cc: var(--rv); } .card[data-slug=es] { --cc: var(--es); } .card[data-slug=ae] { --cc: var(--ae); }
+.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--cc) 50%, var(--border)); box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--cc) 70%, transparent); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.cat-pill { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--cc); background: color-mix(in srgb, var(--cc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--cc) 28%, transparent); border-radius: 999px; padding: 3px 9px; }
+.card h3 { font-family: var(--serif); font-size: 19px; color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--es); font-size: 11px; font-family: var(--mono); }
+.live-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--es); animation: pulse 2s infinite; }
+.tagline { color: var(--rv); font-size: 13.5px; font-weight: 500; margin-top: 5px; }
+.desc { color: var(--muted); font-size: 13.5px; margin-top: 12px; flex: 1; }
+ul.hi { list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 6px; }
+ul.hi li { display: flex; gap: 9px; font-size: 13.5px; color: var(--text); }
+ul.hi .dot { width: 5px; height: 5px; border-radius: 1px; background: var(--cc); margin-top: 7px; flex: none; transform: rotate(45deg); }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.tag { border: 1px solid var(--border); background: var(--surface2); color: var(--muted); border-radius: 5px; padding: 4px 8px; font-size: 11.5px; font-family: var(--mono); }
+.links { display: flex; gap: 18px; border-top: 1px solid var(--border); margin-top: 18px; padding-top: 15px; font-size: 13.5px; }
+.lnk { display: inline-flex; align-items: center; gap: 5px; color: var(--text); transition: .15s; } .lnk:hover { color: var(--accent); }
+.lnk.demo { color: var(--accent); } .lnk.demo:hover { filter: brightness(1.1); }
 
-  /* contact */
-  .contact{text-align:center;}
-  .contact .sub{max-width:440px;margin:12px auto 0;}
-  .contact .cta{justify-content:center;margin-top:30px;}
+.about { background: color-mix(in srgb, var(--surface) 55%, transparent); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.about-grid { display: grid; gap: 44px; margin-top: 24px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .about-grid { grid-template-columns: 1.6fr 1fr; } }
+.about-grid p { color: var(--muted); margin-bottom: 15px; }
+.about-grid strong { color: var(--text); font-weight: 600; }
+.focus h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.focus ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 2px; }
+.focus li { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.focus li:last-child { border-bottom: 0; }
+.focus .fdot { width: 9px; height: 9px; border-radius: 999px; flex: none; }
+.focus li[data-slug=fs] .fdot { background: var(--fs); } .focus li[data-slug=rv] .fdot { background: var(--rv); }
+.focus li[data-slug=es] .fdot { background: var(--es); } .focus li[data-slug=ae] .fdot { background: var(--ae); }
+.focus .fname { color: var(--text); flex: 1; font-size: 14.5px; }
+.muted { color: var(--muted); font-size: 14px; font-family: var(--mono); }
 
-  footer{border-top:1px solid var(--border);}
-  footer .wrap{padding:30px 24px;color:#6b7280;font-size:13.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.contact { text-align: center; }
+.contact .sub { max-width: 440px; margin: 12px auto 0; }
+.contact .cta { justify-content: center; margin-top: 30px; }
+
+footer { border-top: 1px solid var(--border); }
+footer .wrap { padding: 30px 24px; color: var(--muted); font-size: 13px; font-family: var(--mono); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
 </style>
 </head>
 <body>
@@ -143,6 +190,7 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="https://github.com/ranadu" target="_blank" rel="noreferrer" class="gh">GitHub</a>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle color theme" title="Toggle light / dark">&#9789;</button>
     </div>
   </nav>
 </header>
@@ -192,10 +240,7 @@
       <p class="sub">A cross-section across software, robotics, and hardware. Filter by area.</p>
       <div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Full-Stack &amp; AI" data-slug="fs">Full-Stack &amp; AI</button><button class="filter" data-filter="Robotics &amp; Vision" data-slug="rv">Robotics &amp; Vision</button><button class="filter" data-filter="Embedded &amp; Systems" data-slug="es">Embedded &amp; Systems</button><button class="filter" data-filter="Aerospace Engineering" data-slug="ae">Aerospace Engineering</button></div>
       <div class="grid"><article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
-    <div class="card-top">
-      <span class="cat-pill">Full-Stack &amp; AI</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Full-Stack &amp; AI</span></div>
     <h3>GymPlate</h3>
     <p class="tagline">AI meal planning app with macro tracking and payments.</p>
     <p class="desc">A cross-platform fitness nutrition app that generates personalized meal plans from a user's goals, body stats, cuisine preferences, and gym schedule. Recipes are produced by the Claude API and grounded in calculated macro targets.</p>
@@ -204,10 +249,7 @@
     <div class="links"><a href="https://github.com/ranadu/gymplate" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
-    <div class="card-top">
-      <span class="cat-pill">Full-Stack &amp; AI</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Full-Stack &amp; AI</span></div>
     <h3>SkyPulse AI</h3>
     <p class="tagline">Aircraft predictive maintenance dashboard.</p>
     <p class="desc">A full-stack proof-of-concept for fleet predictive maintenance. It scores subsystem health from simulated telemetry, raises severity-classified alerts, and ranks maintenance actions with FMEA-style Risk Priority Numbers. Every formula is documented and unit-tested live in the browser.</p>
@@ -216,10 +258,7 @@
     <div class="links"><a href="https://github.com/ranadu/SkyPulseAI" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
-    <div class="card-top">
-      <span class="cat-pill">Full-Stack &amp; AI</span>
-      <span class="live"><span class="live-dot"></span>Live</span>
-    </div>
+    <div class="card-top"><span class="cat-pill">Full-Stack &amp; AI</span><span class="live"><span class="live-dot"></span>Live</span></div>
     <h3>AI Chatbot</h3>
     <p class="tagline">Full-stack conversational assistant with persistent memory.</p>
     <p class="desc">A full-stack chatbot with a React front end and a FastAPI back end. Conversations persist across sessions, so the assistant retains context and history rather than starting fresh each time.</p>
@@ -228,10 +267,7 @@
     <div class="links"><a href="https://github.com/ranadu/AI-chatbot" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://ai-chatbot-cyan-alpha.vercel.app/" target="_blank" rel="noreferrer" class="lnk demo">Live demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Full-Stack &amp; AI" data-slug="fs">
-    <div class="card-top">
-      <span class="cat-pill">Full-Stack &amp; AI</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Full-Stack &amp; AI</span></div>
     <h3>SignalDesk</h3>
     <p class="tagline">Incident tracking and triage dashboard.</p>
     <p class="desc">An incident management dashboard for logging, filtering, and triaging operational events by status and severity. Server components query Postgres through Prisma, with search and filters resolved server-side.</p>
@@ -240,10 +276,7 @@
     <div class="links"><a href="https://github.com/ranadu/signaldesk" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Robotics &amp; Vision" data-slug="rv">
-    <div class="card-top">
-      <span class="cat-pill">Robotics &amp; Vision</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Robotics &amp; Vision</span></div>
     <h3>Project AURA</h3>
     <p class="tagline">Expressive desktop companion robot.</p>
     <p class="desc">A modular companion-robot platform built in stages. The current build renders an animated, emotive face, detects and localizes people with the webcam, and recognizes enrolled individuals by name. Enrollment stores only local face embeddings, never photos.</p>
@@ -252,10 +285,7 @@
     <div class="links"><a href="https://github.com/ranadu/project-AURA" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Robotics &amp; Vision" data-slug="rv">
-    <div class="card-top">
-      <span class="cat-pill">Robotics &amp; Vision</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Robotics &amp; Vision</span></div>
     <h3>Autonomous Robotic Systems</h3>
     <p class="tagline">Manipulation, perception, and navigation in simulation.</p>
     <p class="desc">A reproducible simulation rebuild of four space-robotics projects: actuator calibration, AprilTag pose estimation, autonomous sorting, a planar drawing manipulator, and vision-guided rover navigation. Presented honestly as a reconstruction of the original hardware course.</p>
@@ -264,10 +294,7 @@
     <div class="links"><a href="https://github.com/ranadu/autonomous-robotic-systems" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Embedded &amp; Systems" data-slug="es">
-    <div class="card-top">
-      <span class="cat-pill">Embedded &amp; Systems</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Embedded &amp; Systems</span></div>
     <h3>IMU Attitude Estimator</h3>
     <p class="tagline">Kalman filter attitude estimation on embedded hardware.</p>
     <p class="desc">Real-time roll and pitch estimation on an MPU-6050, fusing accelerometer and gyroscope data with a 2-state Kalman filter that also estimates gyro bias. Written in embedded C with a register-level I2C driver and validated against a Python simulation.</p>
@@ -276,10 +303,7 @@
     <div class="links"><a href="https://github.com/ranadu/imu-attitude-estimator" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Embedded &amp; Systems" data-slug="es">
-    <div class="card-top">
-      <span class="cat-pill">Embedded &amp; Systems</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Embedded &amp; Systems</span></div>
     <h3>CAN Avionics Bus</h3>
     <p class="tagline">Distributed avionics network over simulated CAN.</p>
     <p class="desc">A software-simulated avionics network where five concurrent nodes exchange sensor data over a virtual 1 Mbit/s CAN bus. It models priority arbitration by message ID, a formal DBC message database, and heartbeat-based fault monitoring.</p>
@@ -288,10 +312,7 @@
     <div class="links"><a href="https://github.com/ranadu/can-avionics-bus" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Aerospace Engineering" data-slug="ae">
-    <div class="card-top">
-      <span class="cat-pill">Aerospace Engineering</span>
-      <span class="live"><span class="live-dot"></span>Live</span>
-    </div>
+    <div class="card-top"><span class="cat-pill">Aerospace Engineering</span><span class="live"><span class="live-dot"></span>Live</span></div>
     <h3>Aerospace Portfolio Site</h3>
     <p class="tagline">Deployed aerospace engineering portfolio.</p>
     <p class="desc">A live, deployed portfolio presenting aerospace engineering work, built with TypeScript and shipped to Vercel.</p>
@@ -300,10 +321,7 @@
     <div class="links"><a href="https://github.com/ranadu/aerospace-portfolio" target="_blank" rel="noreferrer" class="lnk">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://aerospace-portfolio-iota.vercel.app/" target="_blank" rel="noreferrer" class="lnk demo">Live demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </article>
 <article class="card" data-cat="Aerospace Engineering" data-slug="ae">
-    <div class="card-top">
-      <span class="cat-pill">Aerospace Engineering</span>
-      
-    </div>
+    <div class="card-top"><span class="cat-pill">Aerospace Engineering</span></div>
     <h3>Supersonic Propulsion Design</h3>
     <p class="tagline">Mach 3.2 turbojet cycle and inlet trade study.</p>
     <p class="desc">A supersonic inlet design and turbojet cycle trade study for Mach 3.2 flight, implemented in MATLAB. Covers inlet geometry, thermodynamic cycle analysis, and performance trades across the operating envelope.</p>
@@ -345,21 +363,28 @@
   </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Robert Anadu</span><span>Designed &amp; built from scratch</span></div></footer>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Robert Anadu</span><span>Designed &amp; built from scratch</span></div></footer>
 
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  const btns = document.querySelectorAll(".filter");
-  const cards = document.querySelectorAll(".card");
-  btns.forEach((b) => b.addEventListener("click", () => {
-    btns.forEach((x) => x.classList.remove("active"));
+  var btn = document.getElementById("themeBtn");
+  function curTheme(){var s=document.documentElement.getAttribute("data-theme");if(s==="light"||s==="dark")return s;return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+  function paintIcon(){btn.innerHTML = curTheme()==="dark" ? "&#9728;" : "&#9789;";}
+  paintIcon();
+  btn.addEventListener("click", function(){
+    var next = curTheme()==="dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try{localStorage.setItem("theme", next);}catch(e){}
+    paintIcon();
+  });
+  var btns = document.querySelectorAll(".filter");
+  var cards = document.querySelectorAll(".card");
+  btns.forEach(function(b){ b.addEventListener("click", function(){
+    btns.forEach(function(x){x.classList.remove("active");});
     b.classList.add("active");
-    const f = b.dataset.filter;
-    cards.forEach((c) => {
-      const show = f === "All" || c.dataset.cat === f;
-      c.style.display = show ? "" : "none";
-    });
-  }));
+    var f = b.dataset.filter;
+    cards.forEach(function(c){ c.style.display = (f==="All"||c.dataset.cat===f) ? "" : "none"; });
+  }); });
 </script>
 </body>
 </html>

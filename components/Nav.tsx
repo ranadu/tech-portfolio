@@ -1,3 +1,5 @@
+import ThemeToggle from "./ThemeToggle";
+
 export default function Nav() {
   return (
     <header>
@@ -17,6 +19,7 @@ export default function Nav() {
           >
             GitHub
           </a>
+          <ThemeToggle />
         </div>
       </nav>
     </header>
